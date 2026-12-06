@@ -56,9 +56,9 @@
   .men-layout{height:auto;min-height:100vh;justify-content:flex-start;padding:69px 40px 56px}
 
   /* === HERO === */
-  .hero{height:100vh;display:flex;align-items:center;padding-top:64px;padding-bottom:0;background:linear-gradient(135deg,#FDFAF5 0%,#E8D5C4 40%,#C4D7C120 100%)}
-  .hero .container{display:grid;grid-template-columns:0.9fr 1.1fr;column-gap:48px;align-items:center}
-  .hero-text{grid-column:1;grid-row:1;position:relative;top:-56px}
+  .hero{height:100vh;display:flex;align-items:flex-start;justify-content:flex-start;padding-top:76px;padding-bottom:0;background:linear-gradient(135deg,#FDFAF5 0%,#E8D5C4 40%,#C4D7C120 100%)}
+  .hero .container{display:grid;grid-template-columns:0.9fr 1.1fr;column-gap:48px;align-items:start}
+  .hero-text{grid-column:1;grid-row:1;position:relative;top:0}
   .hero-image{grid-column:2;grid-row:1/span 2}
   .hero-bottom{grid-column:1;grid-row:2}
   .hero-badge{display:inline-block;position:relative;top:0;padding:6px 16px;background:rgba(196,215,193,0.4);border-radius:999px;font-size:13px;font-weight:500;color:#5C7A5E;margin-bottom:20px}
@@ -135,7 +135,7 @@
   .gift-text p{font-size:16px;color:#5C5540;line-height:1.6}
 
   /* === MEN === */
-  .men-section{height:auto;min-height:100vh;padding:69px 40px 56px;background:#2D3A2A;color:#D4D1C8}
+  .men-section{height:auto;min-height:100vh;justify-content:flex-start;padding:69px 40px 56px;background:#2D3A2A;color:#D4D1C8}
   .men-section .section-label{color:#7BAF7E}
   .men-section .section-title{color:#FDFAF5}
   .men-section .section-subtitle{color:#B8C0B0}
@@ -241,7 +241,7 @@
     .section-title{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
     .section-subtitle{font-size:14px;margin-bottom:20px}
     .section-label{font-size:11px;margin-bottom:8px}
-    .hero{padding-top:64px}.hero h1{font-size:clamp(24px,4vw,34px)}
+    .hero{padding-top:76px}.hero h1{font-size:clamp(24px,4vw,34px)}
     .hero p.subtitle{font-size:14px}.hero-badge{font-size:11px}
     .voice-block{padding:10px 14px;margin-bottom:16px}.voice-avatar{width:36px;height:36px;font-size:16px}.voice-play-btn{width:34px;height:34px;font-size:13px}
     .btn{padding:10px 20px;font-size:13px}.btn-large{padding:12px 28px;font-size:14px}
