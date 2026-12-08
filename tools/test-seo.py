@@ -50,8 +50,18 @@ INDEXABLE = [
     'ksusha-dnevnik-chuvstv.html',
 ]
 
+print('== 0. Admin removed ==')
+check(not (ROOT / 'admin').exists(), 'admin/ directory removed')
+check(not (ROOT / 'blog/admin.html').exists(), 'blog/admin.html removed')
+admin_refs = []
+for p in ['index.html'] + INDEXABLE + ['blog/post.html', '404.html']:
+    src = html_of(p)
+    for ref in re.findall(r'["\']([^"\']*admin[^"\']*)["\']', src, re.I):
+        admin_refs.append(f'{p}: {ref}')
+check(not admin_refs, f'no links to admin pages ({admin_refs[:3]})')
+
 print('== 1. HTML basics ==')
-for p in INDEXABLE + ['blog/post.html', 'admin/index.html', 'blog/admin.html', '404.html']:
+for p in INDEXABLE + ['blog/post.html', '404.html']:
     src = html_of(p)
     check(src.count('<html') == 1 and src.count('</html>') == 1, f'{p}: single html open/close')
     check('<title>' in src and '</title>' in src, f'{p}: title present')
@@ -94,8 +104,8 @@ for u in urls:
 print('== 4. robots.txt ==')
 rb = read('robots.txt')
 check('Sitemap: ' + SITE + '/sitemap.xml' in rb, 'robots: Sitemap directive')
-check('Disallow: /admin/' not in rb, 'robots: admin NOT blocked (must see noindex)')
-check('Disallow: /blog/admin.html' not in rb, 'robots: blog/admin.html NOT blocked (must see noindex)')
+check('admin' not in rb.lower(), 'robots: no admin directives (pages removed)')
+check('Sitemap: ' + SITE + '/sitemap.xml' in rb, 'robots: Sitemap directive present')
 check('Disallow: /blog/post.html' not in rb, 'robots: post.html NOT blocked (must see noindex)')
 
 print('== 5. Article URLs ==')
@@ -158,7 +168,7 @@ check(not missing, f'internal links exist (missing: {missing[:5]})')
 print('== 9. Images ==')
 SMALL_ICONS = ('width:20px', 'width:24px', 'height:52px', 'height="72"', 'width="24"')
 for p, src in all_src.items():
-    if p in ('admin/index.html', 'blog/admin.html', 'blog/post.html', '404.html'):
+    if p in ('blog/post.html', '404.html'):
         continue
     for m in re.finditer(r'<img([^>]*)>', src):
         attrs = m.group(1)
