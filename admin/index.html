@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Админка блога — Ксения Журавлёва</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="../ksusha-logo.png">
 <link href="../fonts/fonts-local.css" rel="stylesheet">
 <style>
@@ -179,8 +180,8 @@ const BRANCH = 'main';
 const FILE_PATH = 'blog/posts.json';
 
 // ===== UTILS =====
-function loadToken(){const t=localStorage.getItem('ksusha_gh_token');if(t){document.getElementById('ghToken').value=t;showEditor();}}
-function saveToken(){const t=document.getElementById('ghToken').value.trim();if(t){localStorage.setItem('ksusha_gh_token',t);showEditor();}}
+function loadToken(){const t=sessionStorage.getItem('ksusha_gh_token');if(t){document.getElementById('ghToken').value=t;showEditor();}}
+function saveToken(){const t=document.getElementById('ghToken').value.trim();if(t){sessionStorage.setItem('ksusha_gh_token',t);showEditor();}}
 function showEditor(){document.getElementById('tokenBox').style.display='none';document.getElementById('editorBox').style.display='block';loadPostsList();}
 function show(msg,isErr){const s=document.getElementById('status');s.textContent=msg;s.className='status '+(isErr?'error':'success')+' visible';}
 function hideStatus(){document.getElementById('status').classList.remove('visible');}
