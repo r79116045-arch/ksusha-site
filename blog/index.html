@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Блог — Ксения Журавлёва</title>
 <meta name="description" content="Статьи о психологии, отношениях, тревоге и самооценке. Практические мысли от психолога Ксении Журавлёвой.">
+<link rel="canonical" href="https://ксения-журавлева.рф/blog/">
 <link rel="icon" type="image/png" href="../ksusha-logo.png">
 <link href="../fonts/fonts-local.css" rel="stylesheet">
 <style>
@@ -51,12 +52,6 @@
   .blog-card .tags{display:flex;gap:6px;flex-wrap:wrap}
   .blog-card .tag{font-size:11px;background:rgba(196,215,193,0.35);color:#3D5A3E;padding:4px 10px;border-radius:999px;font-weight:500}
 
-  /* === ADMIN LINK === */
-  .admin-bar{background:#fff;border-bottom:1px solid rgba(160,147,125,0.12);padding:12px 24px}
-  .admin-bar-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:flex-end;gap:12px;align-items:center}
-  .admin-bar a{font-size:13px;color:#A0937D;text-decoration:none;transition:color 0.2s}
-  .admin-bar a:hover{color:#8B6F5C}
-
   footer{background:#3D3929;color:#C4BDB0;padding:56px 24px 32px;font-size:14px}
   footer .container{max-width:960px;margin:0 auto}
   .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
@@ -84,15 +79,9 @@
 </head>
 <body>
 
-<div class="admin-bar">
-  <div class="admin-bar-inner">
-    <a href="../admin/">✎ Написать статью</a>
-  </div>
-</div>
-
 <nav>
   <div class="nav-inner">
-    <a href="../index.html" class="nav-logo"><img src="../ksusha-logo.png" alt="">Ксения Журавлёва</a>
+    <a href="../index.html" class="nav-logo"><img src="../ksusha-logo.webp" alt="" width="52" height="72">Ксения Журавлёва</a>
     <div class="nav-right">
     <button class="burger" id="burger" onclick="document.getElementById('navMenu').classList.toggle('open');this.classList.toggle('active')" aria-label="Меню"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navMenu">
@@ -111,7 +100,35 @@
 </header>
 
 <main class="container">
-  <div class="blog-grid" id="blogGrid"></div>
+  <div class="blog-grid">
+    <a class="blog-card" href="kak-ponyat-chto-nuzhen-psiholog.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#E8D5C4,#C4D7C1)"></div>
+      <div class="body">
+        <div class="date">20 августа 2025</div>
+        <h3>Как понять, что пора идти к психологу</h3>
+        <p class="excerpt">Многие думают, что к психологу ходят только в кризис. Но часто сигналы гораздо тоньше: усталость, раздражение, ощущение, что живёшь не свою жизнь.</p>
+        <div class="tags"><span class="tag">самоанализ</span><span class="tag">первые шаги</span></div>
+      </div>
+    </a>
+    <a class="blog-card" href="granicy-v-otnosheniyah.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#E8D5C4,#C4D7C1)"></div>
+      <div class="body">
+        <div class="date">15 августа 2025</div>
+        <h3>Личные границы: почему их так сложно выстроить</h3>
+        <p class="excerpt">«Нет» — это полноценный ответ. Но многие из нас выросли в семьях, где границы не уважали. И теперь приходится учиться с нуля.</p>
+        <div class="tags"><span class="tag">отношения</span><span class="tag">границы</span></div>
+      </div>
+    </a>
+    <a class="blog-card" href="trevoga-kak-ee-ponimat.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#E8D5C4,#C4D7C1)"></div>
+      <div class="body">
+        <div class="date">10 августа 2025</div>
+        <h3>Тревога: друг или враг?</h3>
+        <p class="excerpt">Тревога — это не враг. Это сигнал. Вопрос только: от чего именно она защищает вас сейчас?</p>
+        <div class="tags"><span class="tag">тревога</span><span class="tag">эмоции</span></div>
+      </div>
+    </a>
+  </div>
 </main>
 
 <footer>
@@ -126,24 +143,6 @@
 </footer>
 
 <script>
-fetch('posts.json').then(r=>r.json()).then(data=>{
-  const posts = data.posts || data;
-  const grid=document.getElementById('blogGrid');
-  posts.forEach(p=>{
-    const card=document.createElement('a');
-    card.className='blog-card';
-    card.href='post.html?id='+p.id;
-    card.innerHTML=`
-      <div class="thumb" style="background:linear-gradient(135deg,#E8D5C4,#C4D7C1)"></div>
-      <div class="body">
-        <div class="date">${new Date(p.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</div>
-        <h3>${p.title}</h3>
-        <p class="excerpt">${p.excerpt}</p>
-        <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      </div>`;
-    grid.appendChild(card);
-  });
-});
 document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navMenu').classList.remove('open');document.getElementById('burger').classList.remove('active')}));
 </script>
 </body>

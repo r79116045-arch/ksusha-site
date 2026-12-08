@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Статья — Ксения Журавлёва</title>
 <meta name="description" content="">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://ксения-журавлева.рф/blog/">
 <link rel="icon" type="image/png" href="../ksusha-logo.png">
 <link href="../fonts/fonts-local.css" rel="stylesheet">
 <style>
@@ -81,7 +83,7 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="../index.html" class="nav-logo"><img src="../ksusha-logo.png" alt="">Ксения Журавлёва</a>
+    <a href="../index.html" class="nav-logo"><img src="../ksusha-logo.webp" alt="" width="52" height="72">Ксения Журавлёва</a>
     <div class="nav-right">
     <button class="burger" id="burger" onclick="document.getElementById('navMenu').classList.toggle('open');this.classList.toggle('active')" aria-label="Меню"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navMenu">
@@ -124,35 +126,27 @@
 </footer>
 
 <script>
-// Простой Markdown → HTML
-function mdToHtml(md){
-  return md
-    .replace(/^### (.*$)/gim,'<h3>$1</h3>')
-    .replace(/^## (.*$)/gim,'<h2>$1</h2>')
-    .replace(/^# (.*$)/gim,'<h1>$1</h1>')
-    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g,'<em>$1</em>')
-    .replace(/^\> (.*$)/gim,'<blockquote>$1</blockquote>')
-    .replace(/^\- (.*$)/gim,'<li>$1</li>')
-    .replace(/(<li>.*<\/li>)/s,'<ul>$1</ul>')
-    .replace(/\n/g,'<br>');
-}
-
-const id=new URLSearchParams(location.search).get('id');
-fetch('posts.json').then(r=>r.json()).then(data=>{
-  const posts = data.posts || data;
-  const p=posts.find(x=>x.id===id);
-  if(!p){document.getElementById('postTitle').textContent='Статья не найдена';document.getElementById('postBody').innerHTML='<p>Вернитесь в <a href="index.html">блог</a>.</p>';return;}
-  document.title=p.title+' — Ксения Журавлёва';
-  document.querySelector('meta[name="description"]').content=p.excerpt;
-  document.getElementById('postTitle').textContent=p.title;
-  document.getElementById('postMeta').innerHTML=`
-    <span>${new Date(p.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</span>
-    ${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}`;
-  // Рендерим body как Markdown
-  const bodyHtml = p.body ? mdToHtml(p.body) : `<p>${p.excerpt}</p><p><em>Полный текст статьи скоро появится.</em></p>`;
-  document.getElementById('postBody').innerHTML = bodyHtml;
-});
+// Legacy redirect: post.html?id=<slug> -> static article page.
+// Kept for old bookmarks/links; the page itself is noindex and is not
+// linked anywhere anymore, so no duplicates are created.
+var id=new URLSearchParams(location.search).get('id');
+fetch('posts.json').then(function(r){return r.json()}).then(function(data){
+  var posts = data.posts || data;
+  var p = id ? posts.find(function(x){return x.id===id}) : null;
+  // Guard against crafted ids in posts.json (open redirect)
+  if(p && !/^[a-z0-9-]+$/.test(p.id)){ p=null; }
+  if(p){
+    // Point search engines to the canonical article before redirecting,
+    // so old URLs consolidate onto the new static page.
+    var c=document.querySelector('link[rel="canonical"]');
+    if(c){ c.href='https://ксения-журавлева.рф/blog/'+p.id+'.html'; }
+    document.title=p.title+' — Ксения Журавлёва';
+    var d=document.querySelector('meta[name="description"]');
+    if(d){ d.content=p.excerpt||''; }
+    location.replace(p.id+'.html');
+  }
+  else{ location.replace('index.html'); }
+}).catch(function(){ location.replace('index.html'); });
 document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navMenu').classList.remove('open');document.getElementById('burger').classList.remove('active')}));
 </script>
 </body>
