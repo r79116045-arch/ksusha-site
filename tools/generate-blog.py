@@ -49,9 +49,12 @@ def inline_md(s: str) -> str:
     return s
 
 
-def md_to_html(md: str) -> str:
+def md_to_html(md: str, title: str = '') -> str:
     """Minimal Markdown -> HTML, compatible with the existing post.html renderer
-    but producing well-formed blocks (paragraphs, ul, ol, blockquote, h1-h3)."""
+    but producing well-formed blocks (paragraphs, ul, ol, blockquote, h1-h3).
+    A leading '# Title' equal to the article title is dropped (H1 already
+    rendered in the hero); any other '# ' is downgraded to h2 to avoid
+    duplicate H1 on the page."""
     out = []
     i = 0
     lines = md.splitlines()
@@ -68,7 +71,13 @@ def md_to_html(md: str) -> str:
         if m:
             flush_par(para)
             lvl = len(m.group(1))
-            out.append(f'<h{lvl}>{inline_md(m.group(2))}</h{lvl}>')
+            text = m.group(2)
+            if lvl == 1 and title and text.strip().lower() == title.strip().lower():
+                i += 1
+                continue
+            if lvl == 1:
+                lvl = 2
+            out.append(f'<h{lvl}>{inline_md(text)}</h{lvl}>')
         elif re.match(r'^[-*]\s+', line):
             flush_par(para)
             items = []
@@ -268,7 +277,7 @@ def main() -> int:
     for idx, p in enumerate(posts):
         post_id = p['id']
         url = f'{SITE}/blog/{post_id}.html'
-        body = md_to_html(p.get('body') or p.get('excerpt', ''))
+        body = md_to_html(p.get('body') or p.get('excerpt', ''), title=p['title'])
         tags = ''.join(
             f'<span class="tag">{esc(t)}</span>' for t in (p.get('tags') or []))
         prev_post = posts[idx - 1] if idx > 0 else None

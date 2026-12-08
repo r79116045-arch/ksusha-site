@@ -155,13 +155,15 @@
 <script>
 document.getElementById('date').valueAsDate=new Date();
 
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function mdToHtml(t){
+  t=escapeHtml(t);
   return t
     .replace(/^## (.*$)/gim,'<h2>$1</h2>')
     .replace(/^### (.*$)/gim,'<h3>$1</h3>')
     .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
     .replace(/\*(.*?)\*/g,'<em>$1</em>')
-    .replace(/^\> (.*$)/gim,'<blockquote>$1</blockquote>')
+    .replace(/^\&gt; (.*$)/gim,'<blockquote>$1</blockquote>')
     .replace(/^- (.*$)/gim,'<li>$1</li>')
     .replace(/(:::\s*highlight\s*\n)([\s\S]*?)(\n:::\s*$)/gm,'<div class="highlight">$2</div>')
     .replace(/(\n<h2>)/g,'</h2>$1')

@@ -94,8 +94,8 @@ for u in urls:
 print('== 4. robots.txt ==')
 rb = read('robots.txt')
 check('Sitemap: ' + SITE + '/sitemap.xml' in rb, 'robots: Sitemap directive')
-check('Disallow: /admin/' in rb, 'robots: admin blocked')
-check('Disallow: /blog/admin.html' in rb, 'robots: blog/admin.html blocked')
+check('Disallow: /admin/' not in rb, 'robots: admin NOT blocked (must see noindex)')
+check('Disallow: /blog/admin.html' not in rb, 'robots: blog/admin.html NOT blocked (must see noindex)')
 check('Disallow: /blog/post.html' not in rb, 'robots: post.html NOT blocked (must see noindex)')
 
 print('== 5. Article URLs ==')

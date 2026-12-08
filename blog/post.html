@@ -133,7 +133,18 @@ var id=new URLSearchParams(location.search).get('id');
 fetch('posts.json').then(function(r){return r.json()}).then(function(data){
   var posts = data.posts || data;
   var p = id ? posts.find(function(x){return x.id===id}) : null;
-  if(p){ location.replace(p.id+'.html'); }
+  // Guard against crafted ids in posts.json (open redirect)
+  if(p && !/^[a-z0-9-]+$/.test(p.id)){ p=null; }
+  if(p){
+    // Point search engines to the canonical article before redirecting,
+    // so old URLs consolidate onto the new static page.
+    var c=document.querySelector('link[rel="canonical"]');
+    if(c){ c.href='https://ксения-журавлева.рф/blog/'+p.id+'.html'; }
+    document.title=p.title+' — Ксения Журавлёва';
+    var d=document.querySelector('meta[name="description"]');
+    if(d){ d.content=p.excerpt||''; }
+    location.replace(p.id+'.html');
+  }
   else{ location.replace('index.html'); }
 }).catch(function(){ location.replace('index.html'); });
 document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navMenu').classList.remove('open');document.getElementById('burger').classList.remove('active')}));

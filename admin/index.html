@@ -325,15 +325,17 @@ function downloadJson(){
 }
 
 // ===== PREVIEW =====
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function mdToHtml(md){
   if(!md)return '';
+  md=escapeHtml(md);
   return md
     .replace(/^### (.*$)/gim,'<h3>$1</h3>')
     .replace(/^## (.*$)/gim,'<h2>$1</h2>')
     .replace(/^# (.*$)/gim,'<h1>$1</h1>')
     .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
     .replace(/\*(.*?)\*/g,'<em>$1</em>')
-    .replace(/^\> (.*$)/gim,'<blockquote>$1</blockquote>')
+    .replace(/^\&gt; (.*$)/gim,'<blockquote>$1</blockquote>')
     .replace(/^\- (.*$)/gim,'<li>$1</li>')
     .replace(/\n/g,'<br>');
 }
@@ -343,8 +345,8 @@ function preview(){
   if(err){show(err,true);return;}
   document.getElementById('previewBox').style.display='block';
   document.getElementById('previewContent').innerHTML=`
-    <h1>${post.title}</h1>
-    <p style="color:#A0937D;font-size:14px;margin-bottom:24px">${new Date(post.date).toLocaleDateString('ru-RU')} · ${post.tags.join(', ')}</p>
+    <h1>${escapeHtml(post.title)}</h1>
+    <p style="color:#A0937D;font-size:14px;margin-bottom:24px">${new Date(post.date).toLocaleDateString('ru-RU')} · ${escapeHtml(post.tags.join(', '))}</p>
     <div style="line-height:1.7">${mdToHtml(post.body)}</div>
   `;
   document.getElementById('previewBox').scrollIntoView({behavior:'smooth'});
@@ -361,12 +363,12 @@ async function loadPostsList(){
       content.innerHTML=posts.map(p=>`
         <div class="post-item">
           <div>
-            <div class="title">${p.title}</div>
-            <div class="date">${p.date}</div>
+            <div class="title">${escapeHtml(p.title)}</div>
+            <div class="date">${escapeHtml(p.date)}</div>
           </div>
           <div style="display:flex;gap:10px;align-items:center">
-            <a href="#" onclick="event.preventDefault();editPost('${p.id}')" style="font-size:13px;color:#8B6F5C;text-decoration:none">✎ Изменить</a>
-            <a href="../blog/post.html?id=${p.id}" target="_blank" style="font-size:13px;color:#8B6F5C;text-decoration:none">Открыть →</a>
+            <a href="#" onclick="event.preventDefault();editPost('${escapeHtml(p.id).replace(/'/g,'&#39;')}')" style="font-size:13px;color:#8B6F5C;text-decoration:none">✎ Изменить</a>
+            <a href="../blog/post.html?id=${encodeURIComponent(p.id)}" target="_blank" style="font-size:13px;color:#8B6F5C;text-decoration:none">Открыть →</a>
           </div>
         </div>
       `).join('');
