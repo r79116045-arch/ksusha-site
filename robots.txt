@@ -1,2 +1,6 @@
 User-agent: *
+Disallow: /admin/
+Disallow: /blog/admin.html
 Allow: /
+
+Sitemap: https://ксения-журавлева.рф/sitemap.xml
