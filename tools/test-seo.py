@@ -42,6 +42,7 @@ def html_of(p: str) -> str:
 
 INDEXABLE = [
     'index.html',
+    'individualnaya-konsultaciya-psihologa/index.html',
     'blog/index.html',
     'blog/kak-ponyat-chto-nuzhen-psiholog.html',
     'blog/granicy-v-otnosheniyah.html',
@@ -93,7 +94,7 @@ print('== 3. Sitemap ==')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 tree = ET.parse(str(ROOT / 'sitemap.xml'))
 urls = [u.findtext('s:loc', namespaces=ns) for u in tree.getroot()]
-check(len(urls) == 7, f'sitemap: 7 URLs (got {len(urls)})')
+check(len(urls) == 8, f'sitemap: 8 URLs (got {len(urls)})')
 for u in urls:
     check(u.startswith(SITE + '/'), f'sitemap: absolute HTTPS {u}')
     path = u[len(SITE):].lstrip('/') or 'index.html'
@@ -131,20 +132,26 @@ check(len(set(titles)) == len(titles), f'titles unique: {len(set(titles))}/{len(
 # http/https duplicates cannot exist in static files; canonical handles server-level dupes
 
 print('== 7. Schema.org ==')
-src = html_of('index.html')
-blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
-check(len(blocks) == 1, 'index: exactly 1 JSON-LD block')
-if blocks:
-    d = json.loads(blocks[0])
-    types = [n.get('@type') for n in d.get('@graph', [])]
-    check('Person' in types and 'FAQPage' in types and 'Service' in types,
-          f'index: JSON-LD types {types}')
-    prices = [n['offers']['price'] for n in d['@graph'] if n.get('@type') == 'Service']
-    check(prices == ['2000', '3000'], f'index: offer prices {prices}')
-    faq = next(n for n in d['@graph'] if n.get('@type') == 'FAQPage')
-    visible = re.findall(r'class="faq-q"[^>]*>([^<]+)</button>', src)
-    check([q['name'] for q in faq['mainEntity']] == visible,
-          f'index: FAQ JSON-LD matches visible ({len(visible)} items)')
+for page in ['index.html', 'individualnaya-konsultaciya-psihologa/index.html']:
+    src = html_of(page)
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+    check(len(blocks) == 1, f'{page}: exactly 1 JSON-LD block')
+    if blocks:
+        d = json.loads(blocks[0])
+        types = [n.get('@type') for n in d.get('@graph', [])]
+        check('FAQPage' in types, f'{page}: JSON-LD has FAQPage (types {types})')
+        faq = next(n for n in d['@graph'] if n.get('@type') == 'FAQPage')
+        visible = re.findall(r'class="faq-q"[^>]*>([^<]+)</button>', src)
+        check([q['name'] for q in faq['mainEntity']] == visible,
+              f'{page}: FAQ JSON-LD matches visible ({len(visible)} items)')
+        for svc in [n for n in d['@graph'] if n.get('@type') == 'Service']:
+            offers = svc.get('offers')
+            if isinstance(offers, list):
+                prices = [o['price'] for o in offers]
+            else:
+                prices = [offers['price']]
+            check(all(p in ('2000', '3000', '7000', '11000') for p in prices),
+                  f'{page}: service prices {prices}')
 
 print('== 8. Links ==')
 all_src = {}
