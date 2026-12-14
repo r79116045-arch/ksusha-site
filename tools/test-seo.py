@@ -44,6 +44,8 @@ INDEXABLE = [
     'index.html',
     'individualnaya-konsultaciya-psihologa/index.html',
     'semeynyy-psiholog-online/index.html',
+    'esli-partner-ne-hochet-idti-k-psihologu/index.html',
+    'emotsionalnaya-zavisimost-i-sozavisimost/index.html',
     'blog/index.html',
     'blog/kak-ponyat-chto-nuzhen-psiholog.html',
     'blog/granicy-v-otnosheniyah.html',
@@ -95,7 +97,7 @@ print('== 3. Sitemap ==')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 tree = ET.parse(str(ROOT / 'sitemap.xml'))
 urls = [u.findtext('s:loc', namespaces=ns) for u in tree.getroot()]
-check(len(urls) == 9, f'sitemap: 9 URLs (got {len(urls)})')
+check(len(urls) == 11, f'sitemap: 11 URLs (got {len(urls)})')
 for u in urls:
     check(u.startswith(SITE + '/'), f'sitemap: absolute HTTPS {u}')
     path = u[len(SITE):].lstrip('/') or 'index.html'
