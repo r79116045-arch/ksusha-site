@@ -43,6 +43,7 @@ def html_of(p: str) -> str:
 INDEXABLE = [
     'index.html',
     'individualnaya-konsultaciya-psihologa/index.html',
+    'semeynyy-psiholog-online/index.html',
     'blog/index.html',
     'blog/kak-ponyat-chto-nuzhen-psiholog.html',
     'blog/granicy-v-otnosheniyah.html',
@@ -94,7 +95,7 @@ print('== 3. Sitemap ==')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 tree = ET.parse(str(ROOT / 'sitemap.xml'))
 urls = [u.findtext('s:loc', namespaces=ns) for u in tree.getroot()]
-check(len(urls) == 8, f'sitemap: 8 URLs (got {len(urls)})')
+check(len(urls) == 9, f'sitemap: 9 URLs (got {len(urls)})')
 for u in urls:
     check(u.startswith(SITE + '/'), f'sitemap: absolute HTTPS {u}')
     path = u[len(SITE):].lstrip('/') or 'index.html'
@@ -132,7 +133,7 @@ check(len(set(titles)) == len(titles), f'titles unique: {len(set(titles))}/{len(
 # http/https duplicates cannot exist in static files; canonical handles server-level dupes
 
 print('== 7. Schema.org ==')
-for page in ['index.html', 'individualnaya-konsultaciya-psihologa/index.html']:
+for page in ['index.html', 'individualnaya-konsultaciya-psihologa/index.html', 'semeynyy-psiholog-online/index.html']:
     src = html_of(page)
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
     check(len(blocks) == 1, f'{page}: exactly 1 JSON-LD block')
