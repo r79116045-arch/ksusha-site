@@ -74,12 +74,17 @@
         {
           "@type": "Question",
           "name": "Нужно ли заранее точно сформулировать запрос?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Нет. Достаточно рассказать, что сейчас вас беспокоит. Вместе мы уточним запрос и определим, с чего лучше начать."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Нет. Достаточно рассказать, что сейчас вас беспокоит. Запрос мы сформируем вместе на первой встрече — и вы получите обратную связь."}
         },
         {
           "@type": "Question",
           "name": "Что будет на первой встрече?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Мы познакомимся, обсудим вашу ситуацию, ожидания и возможные цели работы. Я расскажу о формате и отвечу на ваши вопросы."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Первая встреча — ознакомительная: знакомство, сбор информации, вместе формируем запрос, и вы получаете обратную связь. После неё вы сможете понять, подходит ли вам формат, и решить, продолжать ли работу."}
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько обычно длится психологическая работа?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Зависит от вашего состояния и запроса: ситуативные вопросы иногда удаётся проработать за несколько встреч, более глубокая работа может продолжаться значительно дольше. На первой встрече обсудим, как это может выглядеть в вашем случае."}
         },
         {
           "@type": "Question",
@@ -189,6 +194,8 @@
   .compass-item label:hover{border-color:#C4D7C1;transform:translateY(-2px)}
   .compass-item input:checked+label{background:rgba(196,215,193,0.25);border-color:#C4D7C1;color:#3D3929;font-weight:500;box-shadow:0 4px 16px rgba(196,215,193,0.2)}
   .compass-item .emoji{font-size:22px;flex-shrink:0}
+  .clink{display:block;margin-top:10px;font-size:13px;color:#8B6F5C;text-decoration:none}
+  .clink:hover{text-decoration:underline}
   .compass-result{display:none;margin-top:24px;padding:28px;background:linear-gradient(135deg,rgba(196,215,193,0.2),rgba(232,213,196,0.2));border-radius:20px;text-align:center;border:1px solid rgba(160,147,125,0.12)}
   .compass-result.visible{display:block;animation:fadeIn 0.5s}
   .compass-result h3{font-size:22px;margin-bottom:12px;color:#3D3929}
@@ -479,9 +486,9 @@
     <p class="section-subtitle" style="text-align:center;margin-left:auto;margin-right:auto">Это не тест. Просто способ понять, по адресу ли вы.</p>
     <div class="compass-grid" id="compassGrid">
       <div class="compass-item"><input type="checkbox" id="c1" onchange="updateCompass()"><label for="c1"><span class="emoji">💔</span> Трудности в отношениях</label></div>
-      <div class="compass-item"><input type="checkbox" id="c2" onchange="updateCompass()"><label for="c2"><span class="emoji">😰</span> Тревога, паника, стресс</label></div>
+      <div class="compass-item"><input type="checkbox" id="c2" onchange="updateCompass()"><label for="c2"><span class="emoji">😰</span> Тревога, паника, стресс</label><a class="clink" href="blog/trevoga-kak-ee-ponimat.html">Статья «Тревога: друг или враг?» →</a></div>
       <div class="compass-item"><input type="checkbox" id="c3" onchange="updateCompass()"><label for="c3"><span class="emoji">🪞</span> Самооценка, неуверенность</label></div>
-      <div class="compass-item"><input type="checkbox" id="c4" onchange="updateCompass()"><label for="c4"><span class="emoji">🚧</span> Личные границы</label></div>
+      <div class="compass-item"><input type="checkbox" id="c4" onchange="updateCompass()"><label for="c4"><span class="emoji">🚧</span> Личные границы</label><a class="clink" href="blog/granicy-v-otnosheniyah.html">Статья «Личные границы: почему их так сложно выстроить» →</a></div>
       <div class="compass-item"><input type="checkbox" id="c5" onchange="updateCompass()"><label for="c5"><span class="emoji">🔥</span> Выгорание, апатия</label></div>
       <div class="compass-item"><input type="checkbox" id="c6" onchange="updateCompass()"><label for="c6"><span class="emoji">🔗</span> Эмоциональная зависимость</label></div>
       <div class="compass-item"><input type="checkbox" id="c7" onchange="updateCompass()"><label for="c7"><span class="emoji">💑</span> Конфликты в паре</label></div>
@@ -546,6 +553,7 @@
       <div class="doubt-card"><div class="fear"><span class="icon">💸</span> «Это дорого»</div><div class="answer">Терапия — инвестиция в качество жизни. Сколько стоят годы в несчастливых отношениях или в постоянной тревоге?</div></div>
       <div class="doubt-card"><div class="fear"><span class="icon">😶</span> «Я не знаю что говорить»</div><div class="answer">Можно просто прийти и сказать: «Я волнуюсь и не знаю с чего начать». Это нормально — я помогу. Большинство моих клиентов начинали именно так.</div></div>
     </div>
+    <p style="text-align:center;margin-top:24px;font-size:15px;color:#5C5540">Сомневаетесь, пора ли начинать? Прочитайте статью <a href="blog/kak-ponyat-chto-nuzhen-psiholog.html" style="color:#8B6F5C;text-decoration:none;border-bottom:1px solid rgba(139,111,92,0.35)">«Как понять, что пора идти к психологу» →</a></p>
   </div>
 </section>
 
@@ -673,8 +681,9 @@
   <div class="container" style="max-width:720px">
     <div class="section-label">Частые вопросы</div>
     <h2 class="section-title" style="text-align:center;margin-top:56px;margin-bottom:32px">FAQ</h2>
-    <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Нужно ли заранее точно сформулировать запрос?</button><div class="faq-a">Нет. Достаточно рассказать, что сейчас вас беспокоит. Вместе мы уточним запрос и определим, с чего лучше начать.</div></div>
-    <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Что будет на первой встрече?</button><div class="faq-a">Мы познакомимся, обсудим вашу ситуацию, ожидания и возможные цели работы. Я расскажу о формате и отвечу на ваши вопросы.</div></div>
+    <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Нужно ли заранее точно сформулировать запрос?</button><div class="faq-a">Нет. Достаточно рассказать, что сейчас вас беспокоит. Запрос мы сформируем вместе на первой встрече — и вы получите обратную связь.</div></div>
+    <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Что будет на первой встрече?</button><div class="faq-a">Первая встреча — ознакомительная: знакомство, сбор информации, вместе формируем запрос, и вы получаете обратную связь. После неё вы сможете понять, подходит ли вам формат, и решить, продолжать ли работу.</div></div>
+    <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Сколько обычно длится психологическая работа?</button><div class="faq-a">Зависит от вашего состояния и запроса: ситуативные вопросы иногда удаётся проработать за несколько встреч, более глубокая работа может продолжаться значительно дольше. На первой встрече обсудим, как это может выглядеть в вашем случае.</div></div>
     <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Нужно ли рассказывать всё сразу?</button><div class="faq-a">Нет. Вы сами определяете, чем готовы поделиться сейчас. Важно, чтобы вы чувствовали себя достаточно безопасно.</div></div>
     <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Как часто нужно встречаться?</button><div class="faq-a">Частота встреч зависит от вашего запроса, состояния и возможностей. Обычно этот вопрос мы обсуждаем после первой консультации.</div></div>
     <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)">Всё ли останется конфиденциальным?</button><div class="faq-a">Да, конфиденциальность — важная часть психологической работы. Исключения — только ситуации, предусмотренные законом.</div></div>
